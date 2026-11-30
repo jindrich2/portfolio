@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jindřich Staněk – UX, service and product designer</title>
-<meta name="description" content="Jindřich Staněk. UX, service and product designer with 10+ years in visual design and a degree in Information Services Design.">
+<meta name="description" content="Jindřich Staněk. UX, service and product designer with 10+ years in visual design and a degree in Information Services Design (KISK, MUNI).">
 <link rel="icon" href="data:,">
 <link rel="preload" href="/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
@@ -30,7 +30,7 @@
         <li class="s-e-cyan" aria-hidden="true"><span class="tag tag--empty tag--cyan"></span></li>
         <li class="s-e-lime" aria-hidden="true"><span class="tag tag--empty tag--lime"></span></li>
       </ul>
-      <h1><b>Jindřich Staněk.</b> UX, service and product designer with 10+ years in visual design and a degree in Information Services Design.</h1>
+      <h1><b>Jindřich Staněk.</b> UX, service and product designer with 10+ years in visual design and a degree in Information Services Design (<abbr title="Division of Information and Library Studies">KISK</abbr>, <abbr title="Masaryk University">MUNI</abbr>).</h1>
     </section>
 
   <section class="section" aria-labelledby="prace">
@@ -65,9 +65,10 @@
     <h2 class="label" id="kontakt">Contact</h2>
     <div class="body">
       <ul class="contact">
-        <li><a class="btn btn--primary" href="mailto:info@stanek.design">info@stanek.design</a></li>
-        <li><a class="btn" href="https://www.linkedin.com/in/stanekdesign/">LinkedIn</a></li>
+        <li><a class="btn btn--primary btn--swap" href="mailto:info@stanek.design" data-copy="info@stanek.design" aria-label="Copy email address info@stanek.design to clipboard"><span class="btn__label">info@stanek.design</span><span class="btn__hover" aria-hidden="true">Copy to clipboard</span><span class="btn__done" aria-hidden="true">Copied</span></a></li>
+        <li><a class="btn btn--swap btn--bang" href="https://www.linkedin.com/in/stanekdesign/" target="_blank" rel="noopener" data-bang aria-label="LinkedIn profile (opens in a new tab)"><span class="btn__label">LinkedIn</span><span class="btn__hover" aria-hidden="true">Go to LinkedIn page</span><span class="btn__done" aria-hidden="true">BANG!</span></a></li>
       </ul>
+      <p class="sr-only" role="status" id="copy-status"></p>
     </div>
   </section>
   </main>
@@ -76,5 +77,86 @@
     <p lang="cs">Bez cookies a bez měření návštěvnosti.</p>
   </footer>
 </div>
+<script>
+/* Kontaktní tlačítka s měnícím se popiskem.
+   E-mail: najetí „Copy to clipboard“, stisk zkopíruje adresu → „Copied“ + odskok. Když kopírování nejde, otevře se pošta.
+   LinkedIn: najetí „Go to LinkedIn page“, stisk → „BANG!“ + odskok a profil se otevře v nové záložce. */
+(function () {
+var btns = document.querySelectorAll('.btn--swap');
+var status = document.getElementById('copy-status');   /* uvnitř funkce: globální window.status je vyhrazené */
+
+/* Tlačítko se při změně popisku nesmí zúžit, jinak by poskočilo vedlejší tlačítko. */
+function lockWidths() {
+  btns.forEach(function (btn) {
+    if (btn.matches(':hover') || btn.classList.contains('is-done')) return;
+    btn.style.minWidth = '';
+    btn.dataset.rest = btn.offsetWidth;
+    btn.style.minWidth = btn.dataset.rest + 'px';
+  });
+}
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(lockWidths);
+window.addEventListener('resize', lockWidths);
+
+/* stav „hotovo“: popisek z .btn__done + odskok, po chvíli zpět */
+function done(btn, message) {
+  btn.style.minWidth = btn.offsetWidth + 'px';      /* drží šířku z najetí */
+  btn.classList.remove('is-done');
+  void btn.offsetWidth;                             /* restart animace při opakovaném stisku */
+  btn.classList.add('is-done');
+  if (message) status.textContent = message;
+  clearTimeout(btn._timer);
+  btn._timer = setTimeout(function () {
+    btn.classList.remove('is-done');
+    btn.style.minWidth = btn.dataset.rest ? btn.dataset.rest + 'px' : '';
+    status.textContent = '';
+  }, 1800);
+}
+
+btns.forEach(function (btn) {
+  btn.addEventListener('click', function (e) {
+    if ('bang' in btn.dataset) { done(btn); return; }   /* odkaz se otevře v nové záložce sám */
+    if (!navigator.clipboard || !window.isSecureContext) return;
+    e.preventDefault();
+    navigator.clipboard.writeText(btn.dataset.copy).then(function () {
+      done(btn, 'Copied to clipboard: ' + btn.dataset.copy);
+    }).catch(function () { window.location.href = btn.href; });
+  });
+});
+
+/* Stisk loga: logo přejede přes hlavičku, narazí do „Contact“ (to odskočí) a vrátí se na místo. */
+var brand = document.querySelector('.brand');
+var contact = document.querySelector('.site-head .btn');
+var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+/* Náraz loga do „Contact“ obarví text a linku (postupně růžová → limeta → tyrkysová), po návratu zpět černá. */
+var colourStep = -1;
+function nextColour() { colourStep = (colourStep + 1) % 3; brand.dataset.c = colourStep; }
+
+brand.addEventListener('click', function (e) {
+  if (location.pathname !== '/' && location.pathname !== '/index.html') return;   /* z jiných stránek normálně domů */
+  e.preventDefault();
+  if (calm.matches || !brand.animate) return;
+  var hit = contact.offsetLeft - (brand.offsetLeft + brand.offsetWidth);   /* klidové pozice, bez vlivu najetí */
+  var ride = brand.animate([
+    { transform: 'translateX(0)', easing: 'ease-in' },
+    { transform: 'translateX(' + hit + 'px)', offset: .4, easing: 'ease-out' },
+    { transform: 'translateX(' + (hit - 28) + 'px)', offset: .55, easing: 'ease-in-out' },
+    { transform: 'translateX(0)' }
+  ], { duration: 950 });
+  clearTimeout(brand._hitTimer);
+  brand._hitTimer = setTimeout(nextColour, 380);    /* náraz do „Contact“ → barva */
+  brand._ride = ride;
+  ride.onfinish = function () {                     /* zpět na místě → plynule zpět do černé */
+    if (brand._ride === ride) delete brand.dataset.c;
+  };
+  contact.animate([
+    { transform: 'translateX(0) scale(1)' },
+    { transform: 'translateX(16px) scale(1.08)', offset: .3 },
+    { transform: 'translateX(-4px) scale(.98)', offset: .65 },
+    { transform: 'translateX(0) scale(1)' }
+  ], { duration: 450, delay: 380, easing: 'ease-out' });
+});
+})();
+</script>
 </body>
 </html>

@@ -47,6 +47,10 @@ body {
 .page, .page > main { display: flex; flex-direction: column; gap: var(--page-gap); }
 
 /* --- přístupnost --- */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 .skip {
   position: absolute; left: 16px; top: -100px; z-index: 10;
   background: var(--ink); color: var(--paper); padding: 8px 16px; border-radius: 999px;
@@ -67,12 +71,55 @@ a { color: var(--ink); text-underline-offset: 4px; }
 .btn:hover { background: var(--ink); color: var(--paper); }
 .btn--primary:hover { background: var(--lime); color: var(--ink); }
 
+/* tlačítka s měnícím se popiskem: najetí = .btn__hover, stisk = .btn__done + odskok na 1,5×
+   e-mail: „Copy to clipboard“ → „Copied“ (limeta) · LinkedIn: „Go to LinkedIn page“ → „BANG!“ (růžová) */
+.btn--swap { position: relative; }
+.btn--swap .btn__hover, .btn--swap .btn__done { display: none; }
+.btn--swap:focus-visible .btn__label { display: none; }
+.btn--swap:focus-visible .btn__hover { display: inline; }
+@media (hover: hover) {
+  .btn--swap:hover .btn__label { display: none; }
+  .btn--swap:hover .btn__hover { display: inline; }
+}
+.btn--swap.is-done .btn__label, .btn--swap.is-done .btn__hover { display: none; }
+.btn--swap.is-done .btn__done { display: inline; }
+.btn.is-done, .btn.is-done:hover { background: var(--lime); color: var(--ink); z-index: 1; animation: pop .6s ease-out; }
+.btn--bang.is-done, .btn--bang.is-done:hover { background: var(--pink); font-weight: 700; }
+@keyframes pop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.5); }
+  55%  { transform: scale(.92); }
+  75%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .btn.is-done { animation: none; } }
+
 /* --- hlavička --- */
 .site-head { display: flex; justify-content: space-between; align-items: stretch; gap: 12px; }
 .brand {
   display: inline-flex; align-items: center; padding: 0 22px; min-height: 62px;
   border: var(--line); border-radius: 999px;
   font-size: 1.125rem; font-weight: 700; text-decoration: none;
+  transform-origin: left center; position: relative; z-index: 1;
+  color: var(--brand-c, var(--ink)); border-color: var(--brand-c, var(--ink));
+  transition: color .45s, border-color .45s;
+}
+/* Logo je vždy černé. Při nárazu do „Contact“ dostane další barvu, po návratu na místo plynule zčerná (JS přepíná data-c).
+   Pozor: tyto barvy jako text na papíru nesplňují AA (růžová 2,3 : 1, limeta 1,3 : 1, tyrkysová 1,7 : 1) – záměrné rozhodnutí. */
+.brand[data-c] { transition: none; }                 /* barva naskočí hned při nárazu, zpět do černé plynule */
+.brand[data-c="0"] { --brand-c: var(--pink); }
+.brand[data-c="1"] { --brand-c: var(--lime); }
+.brand[data-c="2"] { --brand-c: var(--cyan); }
+/* najetí: logo se od levého okraje zvětší na 1,1× a odskočí zpět (stisk animuje JS) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .brand:hover { animation: nudge .55s ease-out; }
+}
+@keyframes nudge {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.1); }
+  65%  { transform: scale(.97); }
+  85%  { transform: scale(1.02); }
+  100% { transform: scale(1); }
 }
 
 /* --- úvod: kapsle se štítky --- */
@@ -80,7 +127,7 @@ a { color: var(--ink); text-underline-offset: 4px; }
   position: relative; overflow: hidden;
   border: var(--line); border-radius: 56px;
   --hero-pad: clamp(20px, 3.3333vw, 48px);                 /* 48 px při 1440 */
-  padding: calc(2 * var(--hero-pad)) var(--hero-pad) var(--hero-pad);   /* nahoře dvojnásobek */
+  padding: calc(48px - .5 * var(--tag)) var(--hero-pad) var(--hero-pad);   /* nejvyšší štítek přesně 48 px od horní hrany */
   /* štítky se měří v em této velikosti: 32 px při šířce 1440 */
   --tag: clamp(12px, 2.2222vw, 32px);
 }
@@ -118,6 +165,7 @@ a { color: var(--ink); text-underline-offset: 4px; }
   font-size: clamp(2rem, 4.4444vw, 4rem); font-weight: 300; line-height: 1.2; letter-spacing: -.01em;
 }
 .hero h1 b { font-weight: 500; }
+abbr[title] { text-decoration: none; }
 
 /* --- sekce --- */
 .section {
