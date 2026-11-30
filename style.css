@@ -1,28 +1,28 @@
-/* stanek.design – styl E „Kapsle“, verze 2
-   Písmo: IBM Plex Sans (texty, kapsle), IBM Plex Mono (popisky).
+/* stanek.design – styl E „Kapsle“, verze 3 (podle Figmy „stanek.design – web“: Domů – desktop 1440, Domů – mobile 390)
+   Písmo: IBM Plex Sans (texty), IBM Plex Mono (štítky, popisky).
    Kontrast (WCAG 2.x, relativní luminance), text vždy inkoust #141414:
-   na papíru #F8F8F6 17,3 : 1 · korál #FF6B4A 6,5 : 1 · limeta #C9E26B 12,8 : 1
-   fialová #C17BFF 6,6 : 1 · levandule #DDB8FF 10,9 : 1 · papír na inkoustu 17,3 : 1
+   na papíru #F8F8F6 17,3 : 1 · růžová #FF7E8D 7,6 : 1 · limeta #C9E26B 12,8 : 1
+   tyrkysová #1CD1E7 9,9 : 1 · bílá 18,0 : 1 · papír na inkoustu 17,3 : 1
    Barevné plochy nikdy nenesou informaci samy, vždy je u nich text. */
 
-/* Písma hostovaná lokálně (IBM Plex, SIL OFL 1.1, viz fonts/OFL.txt). Žádné externí požadavky. */
-@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/plex-sans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("/fonts/plex-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Písma hostovaná lokálně (IBM Plex, SIL OFL 1.1, viz fonts/OFL.txt). Žádné externí požadavky.
+   Plex Sans je variabilní (wght 100–700). Plex Mono je jen v řezu 400. */
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 100 700; font-display: swap; src: url("/fonts/plex-sans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 100 700; font-display: swap; src: url("/fonts/plex-sans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/plex-mono-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/plex-mono-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
   --paper: #F8F8F6;
   --ink: #141414;
-  --coral: #FF6B4A;
+  --white: #FFFFFF;
+  --pink: #FF7E8D;
   --lime: #C9E26B;
-  --violet: #C17BFF;
-  --lavender: #DDB8FF;
-  --line: 2px solid var(--ink);
+  --cyan: #1CD1E7;
+  --bw: 2px;                 /* tloušťka linek */
+  --line: var(--bw) solid var(--ink);
   --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --cap: clamp(1.5rem, 4.4vw, 4.5rem);   /* písmo v kapslích */
-  --gap: clamp(12px, 2vw, 24px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -35,20 +35,18 @@ body {
   font-family: var(--sans);
   font-size: 1.125rem;
   line-height: 1.55;
+  font-synthesis: none;
 }
 
 .page {
+  --page-gap: 24px;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 16px clamp(16px, 2.5vw, 32px) 64px;
-  display: flex; flex-direction: column; gap: var(--gap);
+  padding: 16px 32px 64px;
 }
+.page, .page > main { display: flex; flex-direction: column; gap: var(--page-gap); }
 
 /* --- přístupnost --- */
-.sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-}
 .skip {
   position: absolute; left: 16px; top: -100px; z-index: 10;
   background: var(--ink); color: var(--paper); padding: 8px 16px; border-radius: 999px;
@@ -58,135 +56,155 @@ body {
 
 a { color: var(--ink); text-underline-offset: 4px; }
 
-/* --- kapsle: základní tvar --- */
-.pill {
+/* --- tlačítka (Figma: Tlačítko, Typ=Primární / Sekundární) --- */
+.btn {
   display: inline-flex; align-items: center; justify-content: center;
-  border: var(--line); border-radius: 999px;
-  min-height: 44px; padding: 0 22px;
-  text-decoration: none; color: var(--ink); background: transparent;
-  white-space: nowrap;
+  min-height: 62px; padding: 0 28px; border: var(--line); border-radius: 999px;
+  font-size: 1.25rem; line-height: 1; text-decoration: none; white-space: nowrap;
+  color: var(--ink); background: transparent;
 }
-.pill--ink { background: var(--ink); color: var(--paper); font-weight: 600; }
-.pill--coral { background: var(--coral); }
-.pill--lime { background: var(--lime); }
-.pill--violet { background: var(--violet); }
-.pill--lavender { background: var(--lavender); }
-a.pill:hover { background: var(--ink); color: var(--paper); }
-a.pill--ink:hover { background: var(--lime); color: var(--ink); }
+.btn--primary { background: var(--ink); color: var(--paper); font-weight: 600; }
+.btn:hover { background: var(--ink); color: var(--paper); }
+.btn--primary:hover { background: var(--lime); color: var(--ink); }
 
 /* --- hlavička --- */
-.site-head { display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; }
-.site-head .pill { min-height: 56px; font-size: 1.125rem; }
-.brand { gap: 16px; }
-.brand b { font-weight: 700; }
-.brand span { text-transform: uppercase; letter-spacing: .02em; }
-.site-head nav { flex: 1 1 320px; }
-.site-head nav ul {
-  list-style: none; margin: 0; padding: 0 22px; height: 100%; min-height: 56px;
+.site-head { display: flex; justify-content: space-between; align-items: stretch; gap: 12px; }
+.brand {
+  display: inline-flex; align-items: center; padding: 0 22px; min-height: 62px;
   border: var(--line); border-radius: 999px;
-  display: flex; align-items: center; justify-content: center; gap: 8px 32px; flex-wrap: wrap;
+  font-size: 1.125rem; font-weight: 700; text-decoration: none;
 }
-.site-head nav a { text-decoration: none; padding: 8px 0; }
-.site-head nav a:hover { text-decoration: underline; }
 
-/* --- úvodní plocha z kapslí --- */
+/* --- úvod: kapsle se štítky --- */
 .hero {
-  border: var(--line); border-radius: clamp(28px, 4vw, 56px);
-  padding: clamp(48px, 8vw, 120px) clamp(10px, 1.5vw, 22px) clamp(10px, 1.5vw, 22px);
+  position: relative; overflow: hidden;
+  border: var(--line); border-radius: 56px;
+  --hero-pad: clamp(20px, 3.3333vw, 48px);                 /* 48 px při 1440 */
+  padding: calc(2 * var(--hero-pad)) var(--hero-pad) var(--hero-pad);   /* nahoře dvojnásobek */
+  /* štítky se měří v em této velikosti: 32 px při šířce 1440 */
+  --tag: clamp(12px, 2.2222vw, 32px);
 }
+.skills {
+  list-style: none; margin: 0; padding: 0;
+  position: relative; height: calc(var(--tag) * 9.3125);   /* 298 px při 1440 */
+  margin: 0 calc(-1 * var(--hero-pad));                    /* % pozice se počítají z celé vnitřní šířky kapsle */
+  font-size: var(--tag);
+}
+.skills li { position: absolute; left: var(--x); top: var(--y); }
+.tag {
+  display: inline-flex; align-items: center;
+  padding: .3125em .6875em; border: var(--line); border-radius: 999px;
+  font-family: var(--mono); font-size: 1em; line-height: normal; white-space: nowrap;
+  background: var(--white);
+}
+.tag--empty { width: 1.5em; height: 2.0625em; padding: 0; }
+.tag--pink { background: var(--pink); }
+.tag--lime { background: var(--lime); }
+.tag--cyan { background: var(--cyan); }
+
+/* pozice z Figmy: vodorovně v % šířky shluku, svisle v em
+   --x/--y desktop 1440 (shluk 1372 px, písmo 32 px) · --xm/--ym mobil 390 (shluk 314 px, písmo 15,36 px) */
+.s-discovery { --x: 49.42%; --y: .5em;    --xm: 21.656%; --ym: 0; }
+.s-research  { --x: 21.65%; --y: 3.156em; --xm: .637%;   --ym: 2.7995em; }
+.s-workshop  { --x: 5.17%;  --y: 6.25em;  --xm: 7.006%;  --ym: 5.599em; }
+.s-proto     { --x: 57.80%; --y: 5.219em; --xm: 0%;      --ym: 8.3984em; }
+.s-futuring  { --x: 78.94%; --y: 7.031em; --xm: 45.541%; --ym: 8.3984em; }
+.s-e-pink    { --x: 83.38%; --y: 3.531em; --xm: 89.49%;  --ym: 2.7995em; }
+.s-e-cyan    { --x: 40.52%; --y: 6.25em;  --xm: 37.58%;  --ym: 8.375em; }
+.s-e-lime    { --x: 12.76%; --y: 1.469em; --xm: 10.191%; --ym: 0; }
+
 .hero h1 {
-  margin: 0; font-weight: 400; font-size: var(--cap); line-height: 1;
-  text-transform: uppercase; letter-spacing: .01em;
-  display: flex; flex-direction: column;
+  position: relative; margin: var(--hero-pad) 0 0;           /* odstup od štítků = boční odsazení kapsle */
+  font-size: clamp(2rem, 4.4444vw, 4rem); font-weight: 300; line-height: 1.2; letter-spacing: -.01em;
 }
-.row { display: flex; flex-wrap: wrap; align-items: center; }
-.cap, .tog {
-  height: 1.78em; border: var(--line); border-radius: 999px;
-  display: inline-flex; align-items: center; justify-content: center;
-  padding: 0 .55em; flex: 0 0 auto;
-}
-.tog { width: 3.1em; position: relative; padding: 0; }
-.tog::after {
-  content: ""; position: absolute; top: -2px; width: 1.78em; height: 1.78em;
-  border: var(--line); border-radius: 50%; background: var(--paper);
-}
-.tog--r::after { right: -2px; }
-.tog--l::after { left: -2px; }
-.tog--dot::after { right: .5em; background: var(--coral); }
-.cap--tilt { font-size: .72em; transform: rotate(-24deg); margin-left: .3em; background: var(--paper); }
-.sp { margin-left: .33em; }
-
-/* --- velké tlačítko --- */
-.bar {
-  display: flex; min-height: clamp(88px, 11vw, 168px); text-decoration: none; color: var(--paper);
-}
-.bar__arrow {
-  flex: 0 0 30%; border: var(--line); border-radius: 999px; background: var(--paper);
-  display: flex; align-items: center; justify-content: center; position: relative; z-index: 1;
-}
-.bar__arrow svg { width: 55%; height: auto; }
-.bar__label {
-  flex: 1 1 auto; margin-left: calc(-1 * clamp(44px, 5.5vw, 84px));
-  padding: 0 24px 0 clamp(56px, 7vw, 100px);
-  background: var(--ink); border-radius: 0 999px 999px 0;
-  display: flex; align-items: center; justify-content: center;
-  font-size: var(--cap); line-height: 1; text-transform: uppercase; text-align: center;
-}
-.bar:hover .bar__arrow { background: var(--lime); }
-
-/* --- výrok --- */
-.claim {
-  margin: 16px 0 0; max-width: 34em;
-  font-size: clamp(1.5rem, 3.6vw, 3.25rem); line-height: 1.2; letter-spacing: -.01em;
-}
-.claim strong { font-weight: 700; }
+.hero h1 b { font-weight: 500; }
 
 /* --- sekce --- */
 .section {
-  margin-top: clamp(48px, 7vw, 96px); border-top: var(--line); padding-top: 24px;
-  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px;
+  position: relative; border-top: var(--line); padding-top: 32px;
+  display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 24px;
 }
-.section > .label { grid-column: 1 / span 3; margin: 0; font-family: var(--mono); font-size: .9375rem; font-weight: 400; }
-.section > .body { grid-column: 4 / span 9; min-width: 0; }
-.body h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 600; line-height: 1.2; margin: 1.5em 0 .5em; }
-.body p { margin: 0 0 1em; max-width: 62ch; }
+.label { margin: 0; font-family: var(--mono); font-size: .9375rem; font-weight: 400; line-height: 1.2; }
+.section .body { min-width: 0; }
 
-/* řádky projektů */
+/* projekty (Figma: Projekt) */
 .works { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .work {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px;
-  min-height: 96px; border: var(--line); border-radius: 999px; padding-right: 12px;
-  font-size: clamp(1.25rem, 2.4vw, 2rem); line-height: 1.15;
+  display: flex; align-items: center; gap: 20px;
+  min-height: 96px; padding: 0 10px; border: var(--line); border-radius: 999px;   /* stejný odstup 10 px kolem čísla i stavu */
 }
 .work__no {
-  width: 92px; height: 92px; margin: -2px 0 -2px -2px; border: var(--line); border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 1.125rem;
+  flex: 0 0 auto; width: 72px; height: 72px; border: var(--line); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono); font-size: 1.125rem; line-height: 1;
 }
-.work__meta { font-size: 1rem; min-height: 56px; padding: 0 20px; text-align: center; }
-.work__title { padding: 12px 0; }
+.work__title { flex: 1 1 0; min-width: 0; padding: 0 12px; font-size: clamp(1.25rem, 2.0833vw, 1.875rem); line-height: 1.15; }
+.work__state {
+  flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 72px; padding: 0 20px;
+  border: var(--line); border-radius: 999px; font-size: 1rem; line-height: 1; white-space: nowrap;
+}
 
-/* štítky */
-.tags { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 24px; padding: 0; list-style: none; }
-.tags .pill { font-size: 1rem; }
+/* o mně */
+.about__side { display: flex; flex-direction: column; gap: 46px; }
+.portrait { display: block; width: 299px; max-width: 100%; height: auto; border-radius: 50%; }
+.about__text { display: flex; flex-direction: column; gap: 32px; max-width: 720px; }
+.lead { margin: 0; font-size: 1.5rem; font-weight: 300; line-height: 1.5; letter-spacing: -.01em; }
+.about__text p:not(.lead) { margin: 0 0 1.55em; }
+.about__text p:last-child { margin-bottom: 0; }
+.about__text strong { font-weight: 700; }
 
-.how { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 20px; }
-.how li { max-width: 62ch; }
-.how strong { font-weight: 700; }
-
-.contact { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.contact .pill { min-height: 64px; font-size: 1.25rem; padding: 0 28px; }
+/* kontakt */
+.section--contact { margin-top: 72px; padding-top: 24px; }
+.contact { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 32px; }
+.contact .btn { min-height: 66px; }
 
 .site-foot { margin-top: 48px; font-family: var(--mono); font-size: .9375rem; }
+.site-foot p { margin: 0; }
 
-/* --- mobil --- */
-@media (max-width: 760px) {
-  .section > .label, .section > .body { grid-column: 1 / -1; }
-  .cap--tilt { display: none; }
-  .work { grid-template-columns: auto minmax(0, 1fr); border-radius: 48px; padding: 0 16px 0 0; }
-  .work__no { width: 72px; height: 72px; }
-  .work__meta { grid-column: 2; justify-self: start; margin-bottom: 14px; min-height: 40px; font-size: .9375rem; }
-  .bar__arrow { flex-basis: 34%; }
+/* --- užší desktop a tablet: popisky sekcí nad obsahem, řádky projektů přes celou šířku --- */
+@media (max-width: 1100px) {
+  .section { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .section--about { row-gap: 48px; }
+  .about__side { gap: 32px; }
+  .portrait { width: clamp(160px, 24vw, 240px); }
+  .work__state { padding: 0 16px; font-size: .875rem; }
 }
-@media (max-width: 480px) {
-  .tog--hide-s { display: none; }
+
+/* --- mobil (Figma: Domů – mobile 390) --- */
+@media (max-width: 600px) {
+  :root { --bw: 1px; }
+  .page { padding: 16px 16px 32px; --page-gap: 32px; }
+
+  .site-head .brand { min-height: 45px; padding: 0 17px; font-size: .875rem; border-width: 1.5px; }
+  .site-head .btn { min-height: 47px; padding: 0 21px; font-size: .9375rem; }
+
+  /* shluk štítků se roztáhne na celou šířku kapsle, poměry jako ve Figmě (314 × 174, písmo 15,36) */
+  .hero { display: flex; flex-direction: column; gap: 22px; padding: 18px 18px 24px; border-radius: 28px; container-type: inline-size; --tag: 4.8917cqw; }
+  .skills { width: 100%; height: 55.414cqw; margin: 0; overflow: hidden; }
+  .skills li { left: var(--xm); top: var(--ym); }
+  .hero h1 { margin-top: 0; font-size: 2rem; }
+
+  .section { grid-template-columns: minmax(0, 1fr); padding-top: 20px; gap: 20px; }
+  .label { font-size: .8125rem; }
+
+  .work {
+    display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 16px 14px;
+    padding: 16px; border-radius: 28px;
+  }
+  .work__no { width: 44px; height: 44px; border-width: 1.2px; font-size: .6875rem; }
+  .work__title { padding: 0 0 24px; font-size: 1.4375rem; }
+  .work__state { grid-column: 1 / -1; justify-self: start; min-height: 34px; padding: 0 15px; font-size: .75rem; }
+
+  .section--about { gap: 32px; }
+  .about__side { gap: 32px; }
+  .portrait { width: 191px; }
+  .about__text { gap: 32px; }
+  .lead { font-size: 1.25rem; }
+  .about__text { font-size: 1.0625rem; }
+
+  .section--contact { margin-top: 0; padding-top: 20px; gap: 16px; }
+  .contact { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .contact .btn { min-height: 56px; padding: 0 24px; font-size: 1.0625rem; border-width: 1.7px; }
+
+  .site-foot { margin-top: 0; font-size: .75rem; }
 }
